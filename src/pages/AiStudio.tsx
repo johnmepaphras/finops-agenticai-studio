@@ -375,7 +375,9 @@ function AiBubble({ m, onFollowup }: { m: Message; onFollowup: (p: string) => vo
           <span className="text-[11px] text-muted-foreground">{m.ts}</span>
         </div>
         <div className="rounded-2xl rounded-tl-sm bg-card border border-border px-5 py-4 shadow-sm space-y-4">
-          <p className="text-sm leading-relaxed">{m.content}</p>
+          {m.content && <p className="text-sm leading-relaxed whitespace-pre-wrap">{m.content}</p>}
+
+          {m.apiPayload !== undefined && <AnalyticsResponse payload={m.apiPayload} />}
 
           {r?.chart && <ChartBlock chart={r.chart} />}
           {r?.table && <TableBlock table={r.table} />}

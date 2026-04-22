@@ -46,6 +46,8 @@ type Message = {
   role: "user" | "assistant";
   content: string;
   response?: AiResponse;
+  /** Raw API payload (string for SSE / object for JSON) — rendered by AnalyticsResponse */
+  apiPayload?: unknown;
   ts: string;
 };
 

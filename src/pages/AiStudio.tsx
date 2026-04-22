@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import { suggestedPrompts, pickResponse, AiResponse } from "@/data/aiResponses";
 import { SwarmLoader } from "@/components/SwarmLoader";
+import { AnalyticsResponse } from "@/components/AnalyticsResponse";
 import {
   ResponsiveContainer,
   LineChart,
@@ -45,6 +46,8 @@ type Message = {
   role: "user" | "assistant";
   content: string;
   response?: AiResponse;
+  /** Raw API payload (string for SSE / object for JSON) — rendered by AnalyticsResponse */
+  apiPayload?: unknown;
   ts: string;
 };
 
@@ -98,28 +101,24 @@ export default function AiStudio() {
     setPendingQuery(text);
     setThinking(true);
 
-    let aiText = "";
+    let apiPayload: unknown = null;
     let apiOk = false;
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
         body: JSON.stringify({ query: text, thread_id: threadIdRef.current }),
       });
       if (res.ok) {
-        const data = await res.json().catch(() => null);
-        if (data) {
-          aiText =
-            (typeof data === "string" && data) ||
-            data.answer ||
-            data.response ||
-            data.result ||
-            data.message ||
-            data.output ||
-            (typeof data.data === "string" ? data.data : "") ||
-            JSON.stringify(data, null, 2);
-          apiOk = true;
+        // Read as text first so SSE-style "data: {...}" frames are preserved.
+        const raw = await res.text();
+        // Try JSON first; if it parses, use the object; otherwise keep raw text.
+        try {
+          apiPayload = JSON.parse(raw);
+        } catch {
+          apiPayload = raw;
         }
+        apiOk = !!raw;
       }
     } catch (err) {
       console.error("Analytics API error:", err);
@@ -129,8 +128,9 @@ export default function AiStudio() {
     const aiMsg: Message = {
       id: Math.random().toString(36).slice(2),
       role: "assistant",
-      content: apiOk && aiText ? aiText : fallback.text,
+      content: apiOk ? "" : fallback.text,
       response: apiOk ? undefined : fallback,
+      apiPayload: apiOk ? apiPayload : undefined,
       ts: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
     setMessages((m) => [...m, aiMsg]);
@@ -375,7 +375,9 @@ function AiBubble({ m, onFollowup }: { m: Message; onFollowup: (p: string) => vo
           <span className="text-[11px] text-muted-foreground">{m.ts}</span>
         </div>
         <div className="rounded-2xl rounded-tl-sm bg-card border border-border px-5 py-4 shadow-sm space-y-4">
-          <p className="text-sm leading-relaxed">{m.content}</p>
+          {m.content && <p className="text-sm leading-relaxed whitespace-pre-wrap">{m.content}</p>}
+
+          {m.apiPayload !== undefined && <AnalyticsResponse payload={m.apiPayload} />}
 
           {r?.chart && <ChartBlock chart={r.chart} />}
           {r?.table && <TableBlock table={r.table} />}

@@ -106,12 +106,6 @@ export default function Login() {
               Sign in to the Urbanic FinOps Studio.
             </p>
 
-            <div className="mt-6 rounded-lg border border-dashed border-primary/30 bg-primary/5 p-3 text-xs">
-              <div className="font-semibold text-primary mb-1">Demo credentials</div>
-              <div className="font-mono text-foreground/80">admin@urbanic.ai</div>
-              <div className="font-mono text-foreground/80">Client123!</div>
-            </div>
-
             <form onSubmit={onSubmit} className="mt-6 space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Work email</Label>

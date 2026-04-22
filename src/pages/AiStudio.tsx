@@ -211,7 +211,7 @@ export default function AiStudio() {
                   m.role === "user" ? <UserBubble key={m.id} m={m} avatar={user?.avatar ?? "U"} /> : <AiBubble key={m.id} m={m} onFollowup={send} />,
                 )}
               </AnimatePresence>
-              {thinking && <ThinkingBubble />}
+              {thinking && <SwarmLoader query={pendingQuery} />}
             </div>
           )}
         </div>

@@ -196,13 +196,13 @@ export default function AiStudio() {
             </div>
             <div className="space-y-1 text-[11px] text-muted-foreground">
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-success" /> CRM · synced 2m ago
+                <span className="h-1.5 w-1.5 rounded-full bg-success" /> CRM · synced 2 days ago
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-success" /> WMS · synced 5m ago
+                <span className="h-1.5 w-1.5 rounded-full bg-success" /> WMS · synced 2 days ago
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-warning animate-pulse" /> HSN · syncing
+                <span className="h-1.5 w-1.5 rounded-full bg-success" /> HSN · synced 2 days ago
               </div>
             </div>
           </div>
@@ -285,7 +285,7 @@ function EmptyState({ onPick, userName }: { onPick: (p: string) => void; userNam
             <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-75 animate-ping" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
           </span>
-          AI Studio · 3 sources connected · last sync 2 min ago
+          AI Studio · 3 sources connected · last sync 2 days ago
         </div>
 
         <h2 className="mt-6 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-balance">

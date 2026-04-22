@@ -26,6 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import { suggestedPrompts, pickResponse, AiResponse } from "@/data/aiResponses";
+import { SwarmLoader } from "@/components/SwarmLoader";
 import {
   ResponsiveContainer,
   LineChart,
@@ -58,18 +59,32 @@ const recentChats = [
   { id: "c6", title: "Channel mix forecast", time: "5 days ago" },
 ];
 
+const THREAD_KEY = "urbanic_ai_thread_id";
+const API_URL = "https://urb-api.nomospro.in/analytics";
+
+function getOrCreateThreadId(): string {
+  let id = sessionStorage.getItem(THREAD_KEY);
+  if (!id) {
+    id = `thread_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    sessionStorage.setItem(THREAD_KEY, id);
+  }
+  return id;
+}
+
 export default function AiStudio() {
   const { user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
+  const [pendingQuery, setPendingQuery] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const threadIdRef = useRef<string>(getOrCreateThreadId());
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, thinking]);
 
-  const send = (prompt: string) => {
+  const send = async (prompt: string) => {
     const text = prompt.trim();
     if (!text) return;
     const userMsg: Message = {
@@ -80,20 +95,47 @@ export default function AiStudio() {
     };
     setMessages((m) => [...m, userMsg]);
     setInput("");
+    setPendingQuery(text);
     setThinking(true);
 
-    setTimeout(() => {
-      const r = pickResponse(text);
-      const aiMsg: Message = {
-        id: Math.random().toString(36).slice(2),
-        role: "assistant",
-        content: r.text,
-        response: r,
-        ts: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      };
-      setMessages((m) => [...m, aiMsg]);
-      setThinking(false);
-    }, 1400);
+    let aiText = "";
+    let apiOk = false;
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: text, thread_id: threadIdRef.current }),
+      });
+      if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data) {
+          aiText =
+            (typeof data === "string" && data) ||
+            data.answer ||
+            data.response ||
+            data.result ||
+            data.message ||
+            data.output ||
+            (typeof data.data === "string" ? data.data : "") ||
+            JSON.stringify(data, null, 2);
+          apiOk = true;
+        }
+      }
+    } catch (err) {
+      console.error("Analytics API error:", err);
+    }
+
+    const fallback = pickResponse(text);
+    const aiMsg: Message = {
+      id: Math.random().toString(36).slice(2),
+      role: "assistant",
+      content: apiOk && aiText ? aiText : fallback.text,
+      response: apiOk ? undefined : fallback,
+      ts: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+    setMessages((m) => [...m, aiMsg]);
+    setThinking(false);
+    setPendingQuery("");
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -110,7 +152,14 @@ export default function AiStudio() {
       {/* Conversation history sidebar */}
       <aside className="hidden xl:flex flex-col w-72 border-r border-border bg-card/50">
         <div className="p-4 border-b border-border">
-          <Button className="w-full justify-start gap-2 shadow-sm" onClick={() => setMessages([])}>
+          <Button
+            className="w-full justify-start gap-2 shadow-sm"
+            onClick={() => {
+              setMessages([]);
+              sessionStorage.removeItem(THREAD_KEY);
+              threadIdRef.current = getOrCreateThreadId();
+            }}
+          >
             <Plus className="h-4 w-4" /> New conversation
           </Button>
         </div>
@@ -169,7 +218,7 @@ export default function AiStudio() {
                   m.role === "user" ? <UserBubble key={m.id} m={m} avatar={user?.avatar ?? "U"} /> : <AiBubble key={m.id} m={m} onFollowup={send} />,
                 )}
               </AnimatePresence>
-              {thinking && <ThinkingBubble />}
+              {thinking && <SwarmLoader query={pendingQuery} />}
             </div>
           )}
         </div>

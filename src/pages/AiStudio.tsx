@@ -152,7 +152,14 @@ export default function AiStudio() {
       {/* Conversation history sidebar */}
       <aside className="hidden xl:flex flex-col w-72 border-r border-border bg-card/50">
         <div className="p-4 border-b border-border">
-          <Button className="w-full justify-start gap-2 shadow-sm" onClick={() => setMessages([])}>
+          <Button
+            className="w-full justify-start gap-2 shadow-sm"
+            onClick={() => {
+              setMessages([]);
+              sessionStorage.removeItem(THREAD_KEY);
+              threadIdRef.current = getOrCreateThreadId();
+            }}
+          >
             <Plus className="h-4 w-4" /> New conversation
           </Button>
         </div>

@@ -26,6 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import { suggestedPrompts, pickResponse, AiResponse } from "@/data/aiResponses";
+import { SwarmLoader } from "@/components/SwarmLoader";
 import {
   ResponsiveContainer,
   LineChart,

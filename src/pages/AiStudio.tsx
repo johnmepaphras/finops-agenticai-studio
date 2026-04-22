@@ -323,9 +323,9 @@ function EmptyState({ onPick, userName }: { onPick: (p: string) => void; userNam
         <div className="mt-10 flex items-center gap-2 text-xs text-muted-foreground">
           <span className="font-semibold text-foreground">Try also:</span>
           {[
-            "Show me settlement aging buckets",
-            "Forecast revenue for next week",
-            "Top 10 SKUs by return rate",
+            "Perform Payment analytics",
+            "Perform Loyalty analytics",
+            "Perform QC analytics",
           ].map((q) => (
             <button
               key={q}

@@ -101,28 +101,24 @@ export default function AiStudio() {
     setPendingQuery(text);
     setThinking(true);
 
-    let aiText = "";
+    let apiPayload: unknown = null;
     let apiOk = false;
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
         body: JSON.stringify({ query: text, thread_id: threadIdRef.current }),
       });
       if (res.ok) {
-        const data = await res.json().catch(() => null);
-        if (data) {
-          aiText =
-            (typeof data === "string" && data) ||
-            data.answer ||
-            data.response ||
-            data.result ||
-            data.message ||
-            data.output ||
-            (typeof data.data === "string" ? data.data : "") ||
-            JSON.stringify(data, null, 2);
-          apiOk = true;
+        // Read as text first so SSE-style "data: {...}" frames are preserved.
+        const raw = await res.text();
+        // Try JSON first; if it parses, use the object; otherwise keep raw text.
+        try {
+          apiPayload = JSON.parse(raw);
+        } catch {
+          apiPayload = raw;
         }
+        apiOk = !!raw;
       }
     } catch (err) {
       console.error("Analytics API error:", err);
@@ -132,8 +128,9 @@ export default function AiStudio() {
     const aiMsg: Message = {
       id: Math.random().toString(36).slice(2),
       role: "assistant",
-      content: apiOk && aiText ? aiText : fallback.text,
+      content: apiOk ? "" : fallback.text,
       response: apiOk ? undefined : fallback,
+      apiPayload: apiOk ? apiPayload : undefined,
       ts: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
     setMessages((m) => [...m, aiMsg]);

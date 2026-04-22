@@ -7,6 +7,9 @@ import {
   AlertTriangle,
   Package,
   Truck,
+  CreditCard,
+  Heart,
+  ShieldCheck,
   Paperclip,
   Mic,
   Plus,
@@ -51,15 +54,15 @@ type Message = {
   ts: string;
 };
 
-const ICON_MAP = { TrendingUp, AlertTriangle, Package, Truck };
+const ICON_MAP = { TrendingUp, AlertTriangle, Package, Truck, CreditCard, Heart, ShieldCheck, RefreshCw };
 
 const recentChats = [
-  { id: "c1", title: "April settlement deep-dive", time: "Today, 9:42 AM", pinned: true },
-  { id: "c2", title: "Razorpay variance investigation", time: "Today, 8:15 AM" },
-  { id: "c3", title: "SKU margin compression Q2", time: "Yesterday" },
-  { id: "c4", title: "COD collection by courier", time: "Yesterday" },
-  { id: "c5", title: "HSN compliance review", time: "2 days ago" },
-  { id: "c6", title: "Channel mix forecast", time: "5 days ago" },
+  { id: "c1", title: "Pricing analytics deep-dive", time: "Today, 9:42 AM", pinned: true },
+  { id: "c2", title: "Fulfillment SLA review", time: "Today, 8:15 AM" },
+  { id: "c3", title: "Return & refund trends Q2", time: "Yesterday" },
+  { id: "c4", title: "Payment gateway analytics", time: "Yesterday" },
+  { id: "c5", title: "Loyalty cohort analysis", time: "2 days ago" },
+  { id: "c6", title: "QC defect rate forecast", time: "5 days ago" },
 ];
 
 const THREAD_KEY = "urbanic_ai_thread_id";
@@ -320,9 +323,9 @@ function EmptyState({ onPick, userName }: { onPick: (p: string) => void; userNam
         <div className="mt-10 flex items-center gap-2 text-xs text-muted-foreground">
           <span className="font-semibold text-foreground">Try also:</span>
           {[
-            "Show me settlement aging buckets",
-            "Forecast revenue for next week",
-            "Top 10 SKUs by return rate",
+            "Perform Payment analytics",
+            "Perform Loyalty analytics",
+            "Perform QC analytics",
           ].map((q) => (
             <button
               key={q}

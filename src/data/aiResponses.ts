@@ -10,10 +10,12 @@ export type AiResponse = {
 };
 
 export const suggestedPrompts = [
-  { icon: "TrendingUp", title: "Revenue performance", prompt: "What was our total settled revenue last week and how does it compare to the previous week?" },
-  { icon: "AlertTriangle", title: "Open exceptions", prompt: "Show me the top 5 unreconciled payment gateway exceptions from this month." },
-  { icon: "Package", title: "Top SKUs", prompt: "Which SKUs drove the most revenue in April across all channels?" },
-  { icon: "Truck", title: "LM cost variance", prompt: "Break down last-mile cost variance by courier partner for the last 30 days." },
+  { icon: "TrendingUp", title: "Pricing analytics", prompt: "Perform pricing analytics" },
+  { icon: "Truck", title: "Fulfillment analytics", prompt: "Perform Fulfillment analytics" },
+  { icon: "RefreshCw", title: "Return & refund analytics", prompt: "Perform return & refund analytics" },
+  { icon: "CreditCard", title: "Payment analytics", prompt: "Perform Payment analytics" },
+  { icon: "Heart", title: "Loyalty analytics", prompt: "Perform Loyalty analytics" },
+  { icon: "ShieldCheck", title: "QC analytics", prompt: "Perform QC analytics" },
 ];
 
 export const cannedResponses: Record<string, AiResponse> = {

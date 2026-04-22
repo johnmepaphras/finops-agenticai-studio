@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import { suggestedPrompts, pickResponse, AiResponse } from "@/data/aiResponses";
 import { SwarmLoader } from "@/components/SwarmLoader";
+import { AnalyticsResponse } from "@/components/AnalyticsResponse";
 import {
   ResponsiveContainer,
   LineChart,

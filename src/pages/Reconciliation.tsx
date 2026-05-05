@@ -114,7 +114,7 @@ export default function Reconciliation() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
             </span>
-            Last sync 1 day ago · CRM (Urbanic) · PG (Juspay, Razorpay, COD-Partner)
+            Last sync 1 day ago · CRM (Urbanic) · PG (Juspay, Razorpay) · COD orders excluded (settled via 3PL)
           </p>
         </div>
         <div className="flex items-center gap-2">

@@ -36,10 +36,10 @@ export default function Login() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       {/* Left: brand panel */}
-      <div className="relative hidden lg:flex flex-col justify-between p-12 bg-brand-gradient text-primary-foreground overflow-hidden">
+      <div className="relative hidden lg:flex flex-col justify-between p-12 bg-brand-gradient text-[hsl(36,33%,97%)] overflow-hidden">
         <div className="absolute inset-0 bg-mesh opacity-60" />
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-primary-glow/30 blur-3xl" />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[hsl(68,95%,60%)]/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-[hsl(340,55%,32%)]/30 blur-3xl" />
 
         <div className="relative z-10">
           <UrbanicLogo variant="light" />
@@ -51,14 +51,14 @@ export default function Login() {
           transition={{ duration: 0.6 }}
           className="relative z-10 max-w-lg"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 backdrop-blur px-3 py-1 text-xs font-medium ring-1 ring-primary-foreground/20 mb-6">
-            <Sparkles className="h-3.5 w-3.5 text-accent" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-3 py-1 text-xs font-medium ring-1 ring-white/20 mb-6">
+            <Sparkles className="h-3.5 w-3.5 text-[hsl(68,95%,60%)]" />
             FinOps & Data Management Platform
           </div>
           <h1 className="font-display text-5xl xl:text-6xl font-semibold leading-[1.05] tracking-tight text-balance">
-            From data silos to a single source of <span className="italic text-accent">truth</span>.
+            From data silos to a single source of <span className="italic text-[hsl(68,95%,60%)]">truth</span>.
           </h1>
-          <p className="mt-6 text-lg text-primary-foreground/75 max-w-md leading-relaxed">
+          <p className="mt-6 text-lg text-[hsl(36,33%,97%)]/75 max-w-md leading-relaxed">
             Unify CRM, WMS and HSN data into one reconciled ledger. Ask questions in plain English. Close the books before breakfast.
           </p>
 
@@ -68,9 +68,9 @@ export default function Login() {
               { icon: Zap, label: "80%+ automation across reconciliation workflows" },
               { icon: Sparkles, label: "Conversational AI grounded in your data" },
             ].map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-3 text-sm text-primary-foreground/85">
-                <div className="h-8 w-8 rounded-md bg-primary-foreground/10 ring-1 ring-primary-foreground/15 flex items-center justify-center">
-                  <Icon className="h-4 w-4 text-accent" />
+              <div key={label} className="flex items-center gap-3 text-sm text-[hsl(36,33%,97%)]/85">
+                <div className="h-8 w-8 rounded-md bg-white/10 ring-1 ring-white/15 flex items-center justify-center">
+                  <Icon className="h-4 w-4 text-[hsl(68,95%,60%)]" />
                 </div>
                 {label}
               </div>
@@ -78,7 +78,7 @@ export default function Login() {
           </div>
         </motion.div>
 
-        <div className="relative z-10 text-xs text-primary-foreground/50">
+        <div className="relative z-10 text-xs text-[hsl(36,33%,97%)]/50">
           Built by Slikk AI · v0.1 prototype
         </div>
       </div>

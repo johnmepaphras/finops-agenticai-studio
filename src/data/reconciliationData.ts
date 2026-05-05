@@ -45,7 +45,11 @@ export type ReconRow = {
   reason: string;
 };
 
-const CRM_ROWS = generateMockRows(120, 11);
+// COD orders settle through the courier/3PL, not the online Payment Gateway,
+// so they are excluded from PG reconciliation entirely.
+const CRM_ROWS = generateMockRows(120, 11).filter(
+  (r) => String(r.paymentMode).toUpperCase() !== "COD",
+);
 
 function rng(seed: number) {
   let s = seed;
